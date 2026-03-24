@@ -8,7 +8,7 @@ function getPosition() {
 }
 
 export const fetchAddress = createAsyncThunk(
-  'user/fetchAddress',
+  'user/fetchAddress', // we don't use it but redux thunk need it internally
   async function () {
     // 1) We get the user's geolocation position
     const positionObj = await getPosition();
@@ -44,6 +44,8 @@ const userSlice = createSlice({
     },
   },
   extraReducers: (builder) =>
+    // builder is an object used to define how your slice reacts to actions that are
+    //     NOT inside reducers (Listen to actions & Attach reducers to them)
     builder
       .addCase(fetchAddress.pending, (state, action) => {
         state.status = 'loading';
